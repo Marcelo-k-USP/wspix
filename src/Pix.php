@@ -34,8 +34,8 @@ class Pix {
         $return = array('status' => false, 'value' => "");
         
         /* sanitização de charset ASCII e formatação decimal exigidas pelo WSPIX */
-        if (isset($data['nomePesOrg']))
-            $data['nomePesOrg'] = $this->sanitizeString($data['nomePesOrg'], 150);
+        if (isset($data['nomPesOrg']))
+            $data['nomPesOrg'] = $this->sanitizeString($data['nomPesOrg'], 150);
         if (isset($data['infoCobranca']))
             $data['infoCobranca'] = $this->sanitizeString($data['infoCobranca'], 140);
         if (isset($data['docPesOrg']) && isset($data['tipoPessoa']) && in_array($data['tipoPessoa'], array('PF', 'PJ')))
