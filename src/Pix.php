@@ -34,8 +34,13 @@ class Pix {
         $return = array('status' => false, 'value' => "");
         
         /* sanitização de charset ASCII e formatação decimal exigidas pelo WSPIX */
-        if (isset($data['nomPesOrg']))
+        if (isset($data['nomPesOrg'])) {
             $data['nomPesOrg'] = $this->sanitizeString($data['nomPesOrg'], 150);
+            // em 09/12/2026, para funcionar, o WebService exige tanto o campo nomPesOrg quanto o campo nomePesOrg contendo o nome da pessoa
+            // caso contrário, retorna erro de campo nomPesOrg não preenchido (é a mesma mensagem de erro tanto no caso de ausência de nomPesOrg quanto de nomePesOrg)
+            // por esta razão, temos este código feio aqui
+            $data['nomePesOrg'] = $data['nomPesOrg'];
+        }
         if (isset($data['infoCobranca']))
             $data['infoCobranca'] = $this->sanitizeString($data['infoCobranca'], 140);
         if (isset($data['docPesOrg']) && isset($data['tipoPessoa']) && in_array($data['tipoPessoa'], array('PF', 'PJ')))
