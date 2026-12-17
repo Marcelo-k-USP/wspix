@@ -80,13 +80,14 @@ class Pix {
      * Retorna a situação atual do pix (ativo, pago, etc.)
      *
      * @param string $codigoIDPix    Código de identificação do pix
+     * @param int|null $timeout      Timeout em segundos para a requisição (opcional)
      * @return array                 Array associativo contendo o status de sucesso (na chave 'status') e um array com os valores do pix (na chave 'value')
      */
-    public function situacao($codigoIDPix) {
+    public function situacao($codigoIDPix, $timeout = null) {
         $return = array('status' => false, 'value' => "");
 
         $query = array('verificar' => '1');
-        $request = $this->call('GET', self::WSPIX_SERVICO_CONSULTAR_PIX . urlencode($codigoIDPix), array(), $query);
+        $request = $this->call('GET', self::WSPIX_SERVICO_CONSULTAR_PIX . urlencode($codigoIDPix), array(), $query, $timeout ?? 30);
         
         if ($this->erro)
             $return['value'] = $this->erro;
